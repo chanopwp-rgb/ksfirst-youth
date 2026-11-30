@@ -48,6 +48,7 @@
   frame.id = "app"; frame.title = "마을 출석체크"; frame.allow = "clipboard-write";
   frame.src = APP_URL + (t ? "?t=" + encodeURIComponent(t) : "");
   frame.addEventListener("load", () => { loading.style.display = "none"; });
+  if (t) loading.style.display = "none";   // 로고 로딩은 로그인 화면으로 들어갈 때(로그인 전)만 보여 준다
   document.body.appendChild(frame);
 
   // 앱이 로그인/로그아웃하면 알려 준다
