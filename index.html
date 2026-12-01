@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>마을-NOTE</title>
+<title>마을NOTE</title>
 <!-- 홈 화면 앱 설정 -->
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="마을-NOTE">
+<meta name="apple-mobile-web-app-title" content="마을NOTE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f5f2ea">
 <style>
@@ -46,7 +46,7 @@
   const t = get();
   // 앱 화면(구글 Apps Script)을 띄운다. 구글 앱이 뜨면 이 로딩 로고는 치운다 (그다음부터는 앱 안의 같은 로고가 이어서 보임)
   const loading = document.getElementById("loading"), frame = document.createElement("iframe");
-  frame.id = "app"; frame.title = "마을-NOTE"; frame.allow = "clipboard-write";
+  frame.id = "app"; frame.title = "마을NOTE"; frame.allow = "clipboard-write";
   frame.src = APP_URL + (t ? "?t=" + encodeURIComponent(t) : "");
   // 앱 화면이 다 그려졌다는 신호(att27-ready)를 받으면 로고를 부드럽게 걷는다 → 중간 깜빡임 없음
   let shown = true;
