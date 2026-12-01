@@ -1,6 +1,6 @@
 {
-  "name": "청년교구 마을NOTE",
-  "short_name": "마을NOTE",
+  "name": "청년교구 마을-NOTE",
+  "short_name": "마을-NOTE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
