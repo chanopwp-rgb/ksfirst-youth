@@ -65,13 +65,13 @@
   // 아이폰: 앱 맨 위에서 아래로 당기면 화면 전체가 고무줄처럼 늘어나는데,
   // 충분히 늘어났다가(70px 이상) 돌아오면 앱을 새로 불러온다. (로그인은 유지)
   const ptr = document.getElementById("ptr");
-  // 살짝 당긴 걸로는 새로고침되지 않게: 95px 이상 당긴 상태로 0.9초 버텨야 함
+  // 살짝 당긴 걸로는 새로고침되지 않게: 85px 이상 당긴 상태로 0.9초 버텨야 함
   let armed = false, overAt = 0, holdT = null;
   const arm = () => { armed = true; ptr.textContent = "↑ 놓으면 새로고침"; ptr.classList.add("ready"); ptr.style.opacity = 1; };
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
-    if (y < -95) {
-      if (!overAt) { overAt = Date.now(); clearTimeout(holdT); holdT = setTimeout(() => { if (overAt && window.scrollY < -95) arm(); }, 900); }
+    if (y < -85) {
+      if (!overAt) { overAt = Date.now(); clearTimeout(holdT); holdT = setTimeout(() => { if (overAt && window.scrollY < -85) arm(); }, 900); }
       else if (Date.now() - overAt >= 900) arm();
       ptr.style.opacity = 1;
     }
