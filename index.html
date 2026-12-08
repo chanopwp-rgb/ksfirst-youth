@@ -65,12 +65,19 @@
   // 아이폰: 앱 맨 위에서 아래로 당기면 화면 전체가 고무줄처럼 늘어나는데,
   // 충분히 늘어났다가(70px 이상) 돌아오면 앱을 새로 불러온다. (로그인은 유지)
   const ptr = document.getElementById("ptr");
-  let armed = false;
+  // 살짝 당긴 걸로는 새로고침되지 않게: 130px 이상 당긴 상태로 0.6초 버텨야 함
+  let armed = false, overAt = 0, holdT = null;
+  const arm = () => { armed = true; ptr.textContent = "↑ 놓으면 새로고침"; ptr.classList.add("ready"); ptr.style.opacity = 1; };
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
-    if (y < -70) { armed = true; ptr.textContent = "↑ 놓으면 새로고침"; ptr.classList.add("ready"); ptr.style.opacity = 1; }
-    else if (y < -10) { ptr.textContent = armed ? "↑ 놓으면 새로고침" : "↓ 당겨서 새로고침"; ptr.style.opacity = Math.min(1, -y / 60); }
+    if (y < -130) {
+      if (!overAt) { overAt = Date.now(); clearTimeout(holdT); holdT = setTimeout(() => { if (overAt && window.scrollY < -130) arm(); }, 600); }
+      else if (Date.now() - overAt >= 600) arm();
+      ptr.style.opacity = 1;
+    }
+    else if (y < -10) { if (!armed) { overAt = 0; clearTimeout(holdT); } ptr.textContent = armed ? "↑ 놓으면 새로고침" : "↓ 당겨서 새로고침"; ptr.style.opacity = Math.min(1, -y / 90); }
     else {
+      overAt = 0; clearTimeout(holdT);
       ptr.style.opacity = 0; ptr.classList.remove("ready");
       if (armed) { armed = false; ptr.textContent = "새로고침 중…"; ptr.style.opacity = 1; location.reload(); }
     }
